@@ -315,6 +315,18 @@ func (c *Config) jsonS3(httpMethod string, withShopCipher bool, method string, q
 	return nil
 }
 
+// HttpAuthGet 授权域 GET（/api/v2/token/get、/api/v2/token/refresh，参数走 query，无业务签名）
+func (c *Config) HttpAuthGet(method string, params lib.InRow, out interface{}) error {
+	fullURL := fmt.Sprintf("%s%s?%s", c.BaseURL, method, httpclient.HttpBuildQuery(params))
+	ihttp := httpclient.New().WithTimeOut(120)
+	result := ihttp.Get(fullURL, nil)
+	if result.Err != "" {
+		return errors.New(result.Err)
+	}
+	lib.StringToObject(result.Body(), out)
+	return nil
+}
+
 // HttpS
 func (c *Config) HttpS(method string, data interface{}, out interface{}) error {
 	param := lib.InRow{
