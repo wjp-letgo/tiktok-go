@@ -6,20 +6,27 @@ import (
 
 // @json
 type CreateProductRequest struct {
-	SaveMode           string            `json:"save_mode,omitempty"`
-	Title              string            `json:"title,omitempty"`
-	Description        string            `json:"description,omitempty"`
-	CategoryId         string            `json:"category_id,omitempty"`
-	BrandId            string            `json:"brand_id,omitempty"`
-	MainImages         ProductImages     `json:"main_images,omitempty"`
-	Skus               ProductSkus       `json:"skus,omitempty"`
-	PackageWeight      PackageWeight     `json:"package_weight,omitempty"`
-	PackageDimensions  PackageDimensions `json:"package_dimensions,omitempty"`
-	IsCodAllowed       bool              `json:"is_cod_allowed,omitempty"`
-	CategoryVersion    string            `json:"category_version,omitempty"`
-	ListingPlatforms   []string          `json:"listing_platforms,omitempty"`
-	ProductAttributes  ProductAttrList   `json:"product_attributes,omitempty"`
-	SizeChart          SizeChart         `json:"size_chart,omitempty"`
+	SaveMode          string                       `json:"save_mode,omitempty"`
+	Title             string                       `json:"title,omitempty"`
+	Description       string                       `json:"description,omitempty"`
+	CategoryId        string                       `json:"category_id,omitempty"`
+	BrandId           string                       `json:"brand_id,omitempty"`
+	MainImages        ProductImages                `json:"main_images,omitempty"`
+	Skus              ProductSkus                  `json:"skus,omitempty"`
+	PackageWeight     PackageWeight                `json:"package_weight,omitempty"`
+	PackageDimensions PackageDimensions            `json:"package_dimensions,omitempty"`
+	IsCodAllowed      bool                         `json:"is_cod_allowed,omitempty"`
+	CategoryVersion   string                       `json:"category_version,omitempty"`
+	ListingPlatforms  []string                     `json:"listing_platforms,omitempty"`
+	ProductAttributes ProductAttrList              `json:"product_attributes,omitempty"`
+	SizeChart         SizeChart                    `json:"size_chart,omitempty"`
+	Certifications    []ProductCertificationUpload `json:"certifications,omitempty"`
+}
+
+// ProductCertificationUpload TikTok 上架资质
+type ProductCertificationUpload struct {
+	Id     string         `json:"id,omitempty"`
+	Images []ProductImage `json:"images,omitempty"`
 }
 
 func (e *CreateProductRequest) String() string {
@@ -50,12 +57,12 @@ func (e *ProductSkus) String() string {
 
 // @json
 type ProductSku struct {
-	Id               string             `json:"id,omitempty"`
-	SellerSku        string             `json:"seller_sku,omitempty"`
-	Price            ProductPrice       `json:"price,omitempty"`
-	Inventory        SkuInventories     `json:"inventory,omitempty"`
-	SalesAttributes  SalesAttributes    `json:"sales_attributes,omitempty"`
-	IdentifierCode   IdentifierCode     `json:"identifier_code,omitempty"`
+	Id              string          `json:"id,omitempty"`
+	SellerSku       string          `json:"seller_sku,omitempty"`
+	Price           ProductPrice    `json:"price,omitempty"`
+	Inventory       SkuInventories  `json:"inventory,omitempty"`
+	SalesAttributes SalesAttributes `json:"sales_attributes,omitempty"`
+	IdentifierCode  IdentifierCode  `json:"identifier_code,omitempty"`
 }
 
 func (e *ProductSku) String() string {
@@ -70,10 +77,10 @@ func (e *SalesAttributes) String() string {
 
 // @json
 type SalesAttribute struct {
-	Id        string `json:"id,omitempty"`
-	Name      string `json:"name,omitempty"`
-	ValueId   string `json:"value_id,omitempty"`
-	ValueName string `json:"value_name,omitempty"`
+	Id        string       `json:"id,omitempty"`
+	Name      string       `json:"name,omitempty"`
+	ValueId   string       `json:"value_id,omitempty"`
+	ValueName string       `json:"value_name,omitempty"`
 	SkuImg    ProductImage `json:"sku_img,omitempty"`
 }
 
@@ -147,7 +154,7 @@ func (e *ProductAttrValue) String() string {
 
 // @json
 type SizeChart struct {
-	Image ProductImage `json:"image,omitempty"`
+	Image    ProductImage `json:"image,omitempty"`
 	Template ProductImage `json:"template,omitempty"`
 }
 
@@ -191,19 +198,19 @@ func (e *ProductDetailResult) String() string {
 
 // @json
 type ProductInfo struct {
-	Id                string            `json:"id"`
-	Title             string            `json:"title"`
-	Status            string            `json:"status"`
-	Description       string            `json:"description"`
+	Id                string              `json:"id"`
+	Title             string              `json:"title"`
+	Status            string              `json:"status"`
+	Description       string              `json:"description"`
 	CategoryChains    RecommendCategories `json:"category_chains"`
-	Brand             Brand             `json:"brand"`
-	MainImages        ProductImages     `json:"main_images"`
-	Skus              ProductSkus       `json:"skus"`
-	PackageWeight     PackageWeight     `json:"package_weight"`
-	PackageDimensions PackageDimensions `json:"package_dimensions"`
-	CreateTime        int               `json:"create_time"`
-	UpdateTime        int               `json:"update_time"`
-	IsCodAllowed      bool              `json:"is_cod_allowed"`
+	Brand             Brand               `json:"brand"`
+	MainImages        ProductImages       `json:"main_images"`
+	Skus              ProductSkus         `json:"skus"`
+	PackageWeight     PackageWeight       `json:"package_weight"`
+	PackageDimensions PackageDimensions   `json:"package_dimensions"`
+	CreateTime        int                 `json:"create_time"`
+	UpdateTime        int                 `json:"update_time"`
+	IsCodAllowed      bool                `json:"is_cod_allowed"`
 }
 
 func (e *ProductInfo) String() string {
@@ -224,10 +231,10 @@ func (e *UploadImageResult) String() string {
 
 // @json
 type UploadImageData struct {
-	Uri    string `json:"uri"`
-	Url    string `json:"url"`
-	Height int    `json:"height"`
-	Width  int    `json:"width"`
+	Uri     string `json:"uri"`
+	Url     string `json:"url"`
+	Height  int    `json:"height"`
+	Width   int    `json:"width"`
 	UseCase string `json:"use_case"`
 }
 
@@ -358,8 +365,8 @@ func (e *ManufacturersResult) String() string {
 
 // @json
 type ManufacturersData struct {
-	NextPageToken  string        `json:"next_page_token"`
-	Manufacturers  Manufacturers `json:"manufacturers"`
+	NextPageToken string        `json:"next_page_token"`
+	Manufacturers Manufacturers `json:"manufacturers"`
 }
 
 func (e *ManufacturersData) String() string {
@@ -387,10 +394,10 @@ func (e *Manufacturer) String() string {
 
 // @json
 type ResponsiblePersonsResult struct {
-	Code      int                     `json:"code"`
-	Message   string                  `json:"message"`
-	Data      ResponsiblePersonsData  `json:"data"`
-	RequestId string                  `json:"request_id"`
+	Code      int                    `json:"code"`
+	Message   string                 `json:"message"`
+	Data      ResponsiblePersonsData `json:"data"`
+	RequestId string                 `json:"request_id"`
 }
 
 func (e *ResponsiblePersonsResult) String() string {
@@ -399,8 +406,8 @@ func (e *ResponsiblePersonsResult) String() string {
 
 // @json
 type ResponsiblePersonsData struct {
-	NextPageToken      string              `json:"next_page_token"`
-	ResponsiblePersons ResponsiblePersons  `json:"responsible_persons"`
+	NextPageToken      string             `json:"next_page_token"`
+	ResponsiblePersons ResponsiblePersons `json:"responsible_persons"`
 }
 
 func (e *ResponsiblePersonsData) String() string {
@@ -428,10 +435,10 @@ func (e *ResponsiblePerson) String() string {
 
 // @json
 type CreateComplianceResult struct {
-	Code      int                 `json:"code"`
-	Message   string              `json:"message"`
+	Code      int                  `json:"code"`
+	Message   string               `json:"message"`
 	Data      CreateComplianceData `json:"data"`
-	RequestId string              `json:"request_id"`
+	RequestId string               `json:"request_id"`
 }
 
 func (e *CreateComplianceResult) String() string {
